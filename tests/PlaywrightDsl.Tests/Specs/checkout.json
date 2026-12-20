@@ -1,0 +1,21 @@
+[
+  {
+    "name": "Order Checkout Happy Path",
+    "steps": [
+      { "journey": "Login" },
+      { "journey": "AddToCart", "args": { "items": ["sauce-labs-backpack", "sauce-labs-bike-light"] } },
+      { "journey": "OpenCart" },
+      { "journey": "Checkout", "args": { "first": "Asha", "last": "K", "zip": "641001" } }
+    ],
+    "expect": { "selector": ".complete-header", "text": "Thank you for your order" }
+  },
+  {
+    "name": "Cart Shows Two Items",
+    "steps": [
+      { "journey": "Login" },
+      { "journey": "AddToCart", "args": { "items": ["sauce-labs-backpack", "sauce-labs-bolt-t-shirt"] } },
+      { "journey": "OpenCart" }
+    ],
+    "expect": { "selector": ".cart_item", "count": 2 }
+  }
+]

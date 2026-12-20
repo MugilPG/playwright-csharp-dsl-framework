@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Login With Wrong Password Shows Error",
+    "steps": [ { "journey": "Login", "args": { "password": "wrong" } } ],
+    "expect": { "selector": "[data-test=error]", "text": "do not match" }
+  },
+  {
+    "name": "Remove Item Empties Cart",
+    "steps": [
+      { "journey": "Login" },
+      { "journey": "AddToCart", "args": { "items": ["sauce-labs-backpack", "sauce-labs-bike-light"] } },
+      { "journey": "RemoveFromCart", "args": { "items": ["sauce-labs-backpack"] } },
+      { "journey": "OpenCart" }
+    ],
+    "expect": { "selector": ".cart_item", "count": 1 }
+  },
+  {
+    "name": "Sort Price Low To High",
+    "steps": [
+      { "journey": "Login" },
+      { "journey": "SortProducts", "args": { "by": "lohi" } }
+    ],
+    "expect": { "selector": ".inventory_item:first-child .inventory_item_price", "text": "$7.99" }
+  },
+  {
+    "name": "Logout Returns To Login",
+    "steps": [ { "journey": "Login" }, { "journey": "Logout" } ],
+    "expect": { "selector": "#login-button", "count": 1 }
+  }
+]

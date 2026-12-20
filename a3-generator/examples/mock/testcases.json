@@ -1,0 +1,116 @@
+{
+  "testcases": [
+    {
+      "id": "TC-1",
+      "title": "Complete checkout shows thank-you message",
+      "type": "Positive",
+      "priority": 1,
+      "lane": "ui",
+      "acIds": [
+        "AC-2"
+      ],
+      "steps": [
+        {
+          "action": "Log in as a valid user",
+          "expected": "The products page opens"
+        },
+        {
+          "action": "Add the backpack to the cart and open the cart",
+          "expected": "The cart lists one item"
+        },
+        {
+          "action": "Click Checkout and enter first name, last name and postal code, then Continue",
+          "expected": "The order summary opens"
+        },
+        {
+          "action": "Click Finish",
+          "expected": "The thank-you message 'Thank you for your order' is shown"
+        }
+      ]
+    },
+    {
+      "id": "TC-2",
+      "title": "Order summary shows item subtotal",
+      "type": "Positive",
+      "priority": 2,
+      "lane": "ui",
+      "acIds": [
+        "AC-4"
+      ],
+      "steps": [
+        {
+          "action": "Log in as a valid user",
+          "expected": "The products page opens"
+        },
+        {
+          "action": "Add the backpack to the cart and open the cart",
+          "expected": "The cart lists one item"
+        },
+        {
+          "action": "Click Checkout and enter valid customer details, then Continue",
+          "expected": "The order summary opens"
+        },
+        {
+          "action": "Read the item total on the summary",
+          "expected": "The item total shows the price of the backpack, 29.99"
+        }
+      ]
+    },
+    {
+      "id": "TC-3",
+      "title": "Checkout shows error when last name is missing",
+      "type": "Negative",
+      "priority": 2,
+      "lane": "ui",
+      "acIds": [
+        "AC-2"
+      ],
+      "steps": [
+        {
+          "action": "Log in as a valid user",
+          "expected": "The products page opens"
+        },
+        {
+          "action": "Add the backpack to the cart and open the cart",
+          "expected": "The cart lists one item"
+        },
+        {
+          "action": "Click Checkout, enter first name and postal code only, then Continue",
+          "expected": "Checkout stays on the form"
+        },
+        {
+          "action": "Read the error message",
+          "expected": "The message says Last Name is required"
+        }
+      ]
+    },
+    {
+      "id": "TC-4",
+      "title": "Checkout shows error when postal code is missing",
+      "type": "Negative",
+      "priority": 3,
+      "lane": "ui",
+      "acIds": [
+        "AC-2"
+      ],
+      "steps": [
+        {
+          "action": "Log in as a valid user",
+          "expected": "The products page opens"
+        },
+        {
+          "action": "Add the backpack to the cart and open the cart",
+          "expected": "The cart lists one item"
+        },
+        {
+          "action": "Click Checkout, enter first and last name only, then Continue",
+          "expected": "Checkout stays on the form"
+        },
+        {
+          "action": "Read the error message",
+          "expected": "The message says Postal Code is required"
+        }
+      ]
+    }
+  ]
+}

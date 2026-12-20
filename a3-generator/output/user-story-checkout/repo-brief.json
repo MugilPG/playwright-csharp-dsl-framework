@@ -1,0 +1,80 @@
+{
+  "dsl": {
+    "ApiDsl": [
+      "Get(string path)",
+      "Post(string path, object body)",
+      "Put(string path, object body)",
+      "Delete(string path)",
+      "WithHeader(string key, string value)",
+      "WithBearerToken(string token)",
+      "ShouldHaveStatus(int status)",
+      "ShouldHaveJson(string dottedPath, object expected)",
+      "ShouldHaveArrayLength(int length)",
+      "ExecuteAsync()"
+    ],
+    "UiDsl": [
+      "NavigateTo(string url)",
+      "Fill(string selector, string text)",
+      "Click(string selector)",
+      "Select(string selector, string value)",
+      "InFrame(string frameSelector, Action<FrameDsl> configure)",
+      "ShouldBeVisible(string selector)",
+      "ShouldSeeText(string selector, string text)",
+      "ShouldHaveCount(string selector, int count)",
+      "ShouldHaveUrl(string part)",
+      "Wait(string selector)",
+      "ExecuteAsync()",
+      "Fill(string selector, string text)",
+      "Click(string selector)",
+      "ShouldSeeText(string selector, string text)"
+    ]
+  },
+  "pages": {
+    "LoginPage": [
+      "User",
+      "Password",
+      "LoginButton",
+      "Error"
+    ],
+    "InventoryPage": [
+      "Items",
+      "Title",
+      "CartLink",
+      "CartBadge",
+      "AddToCart(string slug)",
+      "Remove(string slug)"
+    ],
+    "CartPage": [
+      "Items",
+      "Checkout"
+    ],
+    "CheckoutPage": [
+      "First",
+      "Last",
+      "Zip",
+      "Continue",
+      "Finish",
+      "Subtotal",
+      "Complete",
+      "Error"
+    ]
+  },
+  "journeys": [
+    "Login",
+    "AddToCart",
+    "OpenCart",
+    "Checkout"
+  ],
+  "existingTests": [
+    "Posts_GetOne_ReturnsFields",
+    "Posts_List_Returns100",
+    "Posts_Create_Returns201",
+    "Posts_Negative_Unknown_Returns404",
+    "Hybrid_PostOwnerExists",
+    "Cart_AddItem_ShowsBadgeAndRow",
+    "Checkout_Missing_FirstName_ShowsError",
+    "Login_Valid_ShowsProducts",
+    "Login_Negative_LockedUser_ShowsError",
+    "Login_Negative_WrongPassword_ShowsError"
+  ]
+}

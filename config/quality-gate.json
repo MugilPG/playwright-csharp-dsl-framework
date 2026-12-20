@@ -1,0 +1,6 @@
+{
+  "_comment": "Test names are matched (regex, case-insensitive). minorPatterns are checked first, then majorPatterns; anything else is defaultSeverity.",
+  "defaultSeverity": "Minor",
+  "minorPatterns": ["Negative", "Locked", "Wrong", "Missing"],
+  "majorPatterns": ["Checkout", "Order", "Login_Valid", "Cart"]
+}

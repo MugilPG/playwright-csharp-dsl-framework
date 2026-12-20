@@ -1,0 +1,37 @@
+# Regression run with a quality gate. Run on demand, or on the daily schedule.
+trigger: none
+pr: none
+schedules:
+  - cron: '30 0 * * *'
+    displayName: Daily regression
+    branches: { include: [main] }
+    always: true
+parameters:
+  - name: env
+    type: string
+    default: qa
+    values: [dev, qa]
+  - name: maxMajor
+    type: number
+    default: 0
+  - name: maxMinor
+    type: number
+    default: 5
+pool: { vmImage: ubuntu-latest }
+variables:
+  ENV: ${{ parameters.env }}
+steps:
+  - task: UseDotNet@2
+    inputs: { version: 8.0.x }
+  - script: dotnet build -c Release
+    displayName: Build
+  - script: pwsh tests/PlaywrightDsl.Tests/bin/Release/net8.0/playwright.ps1 install --with-deps chromium
+    displayName: Install browsers
+  - script: dotnet test -c Release --no-build --logger "trx;LogFileName=results.trx" --results-directory $(Build.ArtifactStagingDirectory)/TestResults
+    displayName: Run tests
+    continueOnError: true
+  - task: PublishTestResults@2
+    condition: always()
+    inputs: { testResultsFormat: VSTest, testResultsFiles: '**/*.trx', searchFolder: $(Build.ArtifactStagingDirectory) }
+  - script: pwsh tools/Quality-Gate.ps1 -TrxPath $(Build.ArtifactStagingDirectory)/TestResults/results.trx -MaxMajor ${{ parameters.maxMajor }} -MaxMinor ${{ parameters.maxMinor }}
+    displayName: Quality gate

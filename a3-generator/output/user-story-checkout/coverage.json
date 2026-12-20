@@ -1,0 +1,24 @@
+{
+  "acs": [
+    {
+      "id": "AC-1",
+      "status": "full",
+      "evidence": "Cart_AddItem_ShowsBadgeAndRow"
+    },
+    {
+      "id": "AC-2",
+      "status": "partial",
+      "evidence": "Workflow_Order_Checkout_Happy_Path (JSON spec, not checked for the thank-you message by a named test)"
+    },
+    {
+      "id": "AC-3",
+      "status": "full",
+      "evidence": "Checkout_Missing_FirstName_ShowsError"
+    },
+    {
+      "id": "AC-4",
+      "status": "none",
+      "evidence": ""
+    }
+  ]
+}

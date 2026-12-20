@@ -1,0 +1,47 @@
+[
+  {
+    "name": "Payment Create Authorize Capture",
+    "steps": [
+      { "journey": "CreateOrder", "args": { "amount": 250 } },
+      { "journey": "Authorize" },
+      { "journey": "Capture" },
+      { "journey": "VerifyOrderStatus", "args": { "status": "captured" } }
+    ]
+  },
+  {
+    "name": "Payment Composite CreateAndCapture Then Full Refund",
+    "steps": [
+      { "journey": "CreateAndCapture", "args": { "amount": 500 } },
+      { "journey": "Refund" },
+      { "journey": "VerifyOrderStatus", "args": { "status": "refunded" } }
+    ]
+  },
+  {
+    "name": "Payment Partial Refund",
+    "steps": [
+      { "journey": "CreateAndCapture", "args": { "amount": 500 } },
+      { "journey": "Refund", "args": { "amount": 200 } },
+      { "journey": "VerifyOrderStatus", "args": { "status": "partially_refunded" } }
+    ]
+  },
+  {
+    "name": "Payment Negative Capture Before Authorize Is Rejected",
+    "steps": [
+      { "journey": "CreateOrder" },
+      { "journey": "Capture", "args": { "expectStatus": 409 } },
+      { "journey": "VerifyOrderStatus", "args": { "status": "created" } }
+    ]
+  },
+  {
+    "name": "Payment Negative Refund More Than Captured Is Rejected",
+    "steps": [
+      { "journey": "CreateAndCapture", "args": { "amount": 100 } },
+      { "journey": "Refund", "args": { "amount": 150, "expectStatus": 422 } },
+      { "journey": "VerifyOrderStatus", "args": { "status": "captured" } }
+    ]
+  },
+  {
+    "name": "Payment Negative Zero Amount Is Rejected",
+    "steps": [ { "journey": "CreateOrder", "args": { "amount": 0, "expectStatus": 400 } } ]
+  }
+]

@@ -1,0 +1,1 @@
+{ "name": "a3-generator", "version": "1.0.0", "type": "module", "private": true, "description": "AI-assisted test case and Playwright C# test generator", "scripts": { "demo": "node a3.mjs --story examples/user-story-checkout.md --mock" } }
