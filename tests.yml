@@ -1,0 +1,20 @@
+name: tests
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '8.0.x' }
+      - run: dotnet build -c Release
+      - run: pwsh tests/PlaywrightDsl.Tests/bin/Release/net8.0/playwright.ps1 install --with-deps chromium
+      - run: dotnet test -c Release --no-build --logger "trx;LogFileName=results.trx" --results-directory TestResults
+      - name: Quality gate
+        if: always()
+        run: pwsh tools/Quality-Gate.ps1 -TrxPath TestResults/results.trx -MaxMajor 0 -MaxMinor 5
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results
+          path: TestResults
